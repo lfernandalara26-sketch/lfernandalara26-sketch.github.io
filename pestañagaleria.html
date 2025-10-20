@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #ffffff;
+      color: #000000;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Contenedor de la galería */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      padding: 20px;
+      height: 200vh; /* espacio para que exista scroll */
+    }
+
+    .columna {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.3s linear;
+    }
+
+    .columna img {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="galeria">
+    <!-- Reutilizamos imágenes en cada columna -->
+    <div class="columna">
+      <img src="imgc1.jpg">
+      <img src="imgc2.jpg">
+      <img src="imgc3.jpg">
+      <img src="imgc4.jpg">
+      <img src="imgc5.jpg">
+      <img src="imgc6.jpg">
+      <img src="imgc7.jpg">
+      <img src="imgc8.jpg">
+      <!-- repetimos para efecto infinito -->
+      <img src="https://picsum.photos/300/400?random=1">
+      <img src="https://picsum.photos/300/400?random=2">
+      <img src="https://picsum.photos/300/400?random=3">
+      <img src="https://picsum.photos/300/400?random=4">
+    </div>
+
+    
+    <div class="columna">
+      <img src="imgc2.jpg">
+      <img src="https://picsum.photos/300/400?random=10">
+      <img src="https://picsum.photos/300/400?random=11">
+      <img src="https://picsum.photos/300/400?random=12">
+      <img src="https://picsum.photos/300/400?random=13">
+      <img src="https://picsum.photos/300/400?random=14">
+      <img src="https://picsum.photos/300/400?random=15">
+      <img src="https://picsum.photos/300/400?random=16">
+      <!-- repetidas -->
+      <img src="https://picsum.photos/300/400?random=9">
+      <img src="https://picsum.photos/300/400?random=10">
+      <img src="https://picsum.photos/300/400?random=11">
+    </div>
+
+    
+    <div class="columna">
+      <img src="imgc3.jpg">
+      <img src="https://picsum.photos/300/400?random=18">
+      <img src="https://picsum.photos/300/400?random=19">
+      <img src="https://picsum.photos/300/400?random=20">
+      <img src="https://picsum.photos/300/400?random=21">
+      <img src="https://picsum.photos/300/400?random=22">
+      <img src="https://picsum.photos/300/400?random=23">
+      <img src="https://picsum.photos/300/400?random=24">
+      <!-- repetidas -->
+      <img src="https://picsum.photos/300/400?random=17">
+      <img src="https://picsum.photos/300/400?random=18">
+      <img src="https://picsum.photos/300/400?random=19">
+    </div>
+
+ 
+    <div class="columna">
+      <img src="imgc4.jpg">
+      <img src="https://picsum.photos/300/400?random=26">
+      <img src="https://picsum.photos/300/400?random=27">
+      <img src="https://picsum.photos/300/400?random=28">
+      <img src="https://picsum.photos/300/400?random=29">
+      <img src="https://picsum.photos/300/400?random=30">
+      <img src="https://picsum.photos/300/400?random=31">
+      <img src="https://picsum.photos/300/400?random=32">
+      <!-- repetidas -->
+      <img src="https://picsum.photos/300/400?random=25">
+      <img src="https://picsum.photos/300/400?random=26">
+      <img src="https://picsum.photos/300/400?random=27">
+    </div>
+
+   
+    <div class="columna">
+      <img src="https://picsum.photos/300/400?random=33">
+      <img src="https://picsum.photos/300/400?random=34">
+      <img src="https://picsum.photos/300/400?random=35">
+      <img src="https://picsum.photos/300/400?random=36">
+      <img src="https://picsum.photos/300/400?random=37">
+      <img src="https://picsum.photos/300/400?random=38">
+      <img src="https://picsum.photos/300/400?random=39">
+      <img src="https://picsum.photos/300/400?random=40">
+      <!-- repetidas -->
+      <img src="https://picsum.photos/300/400?random=33">
+      <img src="https://picsum.photos/300/400?random=34">
+      <img src="https://picsum.photos/300/400?random=35">
+    </div>
+  </div>
+
+  <script>
+    const columnas = document.querySelectorAll(".columna");
+
+    window.addEventListener("scroll", () => {
+      let scrollY = window.scrollY;
+
+      columnas.forEach((col, i) => {
+        // alternar direcciones: unas van izq otras der
+        let direction = i % 2 === 0 ? 1 : -1;
+        col.style.transform =`translateX(${(scrollY * 0.3 * direction) % 300}px);
+      })`;
+    });
+  </script>
+</body>
+</html>
